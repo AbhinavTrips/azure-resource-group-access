@@ -41,10 +41,12 @@ If it stops midway, fix the problem it describes and run it again.
 The amount is in your subscription's billing currency and resets on the 1st of each month. You and the person both get an email when spending on the resource group reaches 50%, 80% and 100% of it, and when it's forecast to reach 100%.
 
 - **It doesn't stop spending.** Resources keep running and costing money after the budget is passed.
-- **Warnings are delayed.** Azure's cost data is usually 8 to 24 hours old, and budgets are checked about once a day.
+- **Warnings are delayed.** Azure's cost data is usually 8 to 24 hours old, or up to 72 hours on pay-as-you-go subscriptions, and budgets are checked about once a day.
+- **It doesn't count everything.** Some services put costs in a separate resource group that this budget doesn't see. AKS (Kubernetes), for example, puts its virtual machines in a group whose name starts with `MC_`. On pay-as-you-go type subscriptions, Marketplace purchases aren't counted either. For a safety net, add a budget for the whole subscription in the portal.
 - The budget is on your subscription, so the person can't change or delete it.
 - If the budget can't be set, the script stops before giving access. Azure Sponsorship, Azure for Students and some partner (CSP) subscriptions don't support budgets, and new subscriptions can take up to 48 hours.
-- To change the amount, run the script again with the same resource group, or edit it in the portal under your subscription's **Budgets**.
+- To change the amount, run the script again with the same resource group. Everyone already getting warnings keeps getting them, but the warning levels go back to the ones above and any action groups you added are removed. To avoid that, or to remove someone from the warnings, edit the budget in the portal under your subscription's **Budgets**.
+- If you run the script again and leave the budget empty, the existing budget stays as it is.
 
 ## Skip the questions
 
@@ -52,7 +54,7 @@ The amount is in your subscription's billing currency and resets on the 1st of e
 bash grant-access.sh --subscription <id or name> --resource-group <name> --email person@example.com --location eastus2 --budget 100 --alert-email you@example.com
 ```
 
-Use `--budget none` for no budget. You still have to type `yes` to confirm.
+Use `--budget none` to skip the budget; it leaves any existing one as it is. You still have to type `yes` to confirm.
 
 ## Undo it
 
